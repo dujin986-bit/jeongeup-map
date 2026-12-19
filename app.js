@@ -1079,7 +1079,7 @@ function setupColors() {
     ch.on("presence", { event: "sync" }, () => {
       const st = ch.presenceState();
       const n = Object.values(st).filter(m => !(m[0] && m[0].live)).length;   // 방송 화면 자신은 제외
-      el.textContent = `👀 지금 ${n}명이 지도 보는 중`; el.hidden = false;
+      el.textContent = `👀 지금 ${n}명이 지도 보는 중`; el.hidden = n < 5;   // 적을 땐 숨김(썰렁해 보이지 않게, 자리도 아낌)
     }).on("postgres_changes", { event: "*", schema: "public", table: "reports" }, () => fetchReports())
       .subscribe(async status => { if (status === "SUBSCRIBED") await ch.track({ live: LIVE }); });
   } catch (e) { console.warn("실시간 연결 실패", e); }
@@ -2098,7 +2098,7 @@ const SFX_GAIN = { open: 0.7, close: 0.7, on: 0.8, off: 0.8, done: 0.9, win: 1, 
 const sfxBuf = {}; let sfxLoading = false;
 function sfxLoad() {
   if (sfxLoading || !AC) return; sfxLoading = true;
-  for (const k in SFX_FILES) fetch("sounds/" + SFX_FILES[k] + ".mp3?v=209").then(r => r.arrayBuffer()).then(b => new Promise((ok, no) => AC.decodeAudioData(b, ok, no))).then(buf => { sfxBuf[k] = buf; }).catch(() => {});
+  for (const k in SFX_FILES) fetch("sounds/" + SFX_FILES[k] + ".mp3?v=210").then(r => r.arrayBuffer()).then(b => new Promise((ok, no) => AC.decodeAudioData(b, ok, no))).then(buf => { sfxBuf[k] = buf; }).catch(() => {});
 }
 function sfx(kind) {
   if (!sndOn || !AC) return;
