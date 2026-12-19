@@ -2106,7 +2106,7 @@ const SFX_GAIN = { open: 0.7, close: 0.7, on: 0.8, off: 0.8, done: 0.9, win: 1, 
 const sfxBuf = {}; let sfxLoading = false;
 function sfxLoad() {
   if (sfxLoading || !AC) return; sfxLoading = true;
-  for (const k in SFX_FILES) fetch("sounds/" + SFX_FILES[k] + ".mp3?v=217").then(r => r.arrayBuffer()).then(b => new Promise((ok, no) => AC.decodeAudioData(b, ok, no))).then(buf => { sfxBuf[k] = buf; }).catch(() => {});
+  for (const k in SFX_FILES) fetch("sounds/" + SFX_FILES[k] + ".mp3?v=218").then(r => r.arrayBuffer()).then(b => new Promise((ok, no) => AC.decodeAudioData(b, ok, no))).then(buf => { sfxBuf[k] = buf; }).catch(() => {});
 }
 function sfx(kind) {
   if (!sndOn || !AC) return;
@@ -2339,7 +2339,6 @@ function openHelp(id) {
 (function () {
   const tut = document.getElementById("tut"), hole = document.getElementById("tut-hole"), tip = document.getElementById("tut-tip");
   const txt = document.getElementById("tut-txt"), nEl = document.getElementById("tut-n");
-  if (!LIVE && typeof map !== "undefined") map.addControl({ onAdd() { const c = document.createElement("div"); c.className = "maplibregl-ctrl maplibregl-ctrl-group"; c.innerHTML = '<button type="button" id="big-ctl" title="글씨 크게" aria-label="글씨 크게"><span>🔠</span><small>글씨</small></button>'; c.firstChild.onclick = () => document.getElementById("big-btn").click(); return c; }, onRemove() {} }, "top-right");
   if (!LIVE && typeof map !== "undefined") map.addControl({ onAdd() { const c = document.createElement("div"); c.className = "maplibregl-ctrl maplibregl-ctrl-group"; c.innerHTML = '<button type="button" id="help-ctl" title="도움말" aria-label="도움말"><span>🙋</span><small>도움말</small></button>'; c.firstChild.onclick = () => openHelp(); return c; }, onRemove() {} }, "top-right");
   const hand = document.createElement("div"); hand.id = "tut-hand"; hand.textContent = "👆"; hand.hidden = true; tut.appendChild(hand);
   const center = () => ({ x: innerWidth / 2 - 60, y: innerHeight * 0.5 - 60, w: 120, h: 120 });
@@ -3043,4 +3042,12 @@ document.getElementById("food-roulette").onclick = openRoulette;
   const apply = () => { document.body.classList.toggle("bigtext", get()); b.textContent = get() ? "🔠 글씨 보통" : "🔠 글씨 크게"; };
   b.onclick = () => { try { localStorage.setItem("bigtext", get() ? "0" : "1"); } catch (e) {} apply(); };
   apply();
+})();
+
+// 지도 오른쪽 버튼 줄이 위쪽 머리글에 가려지지 않게 머리글 바로 아래부터 시작
+(function () {
+  const top = document.getElementById("top"); if (!top || LIVE) return;
+  const fit = () => { const c = document.querySelector(".maplibregl-ctrl-top-right"); if (c) c.style.top = Math.round(top.getBoundingClientRect().bottom + 2) + "px"; };
+  fit(); setTimeout(fit, 500); setTimeout(fit, 1500); addEventListener("resize", fit);
+  try { new ResizeObserver(fit).observe(top); } catch (e) {}
 })();
