@@ -14,13 +14,16 @@ const PRE = {};
 try { const pf = u => fetch(u).catch(() => null); for (const z of ["naejangsan", "downtown", "residential"]) PRE[z] = pf(`data/${z}.geojson`); PRE.shops = pf("data/shops.json"); PRE.signals = pf("data/signals.json?" + Date.now()); } catch (e) {}
 const usePre = (k, url) => { const p = PRE[k]; PRE[k] = null; return p ? p.then(r => r || fetch(url)) : fetch(url); };   // 한 번만 사용
 const T0 = performance.now(), TM = {}; const mark = k => { if (!(k in TM)) TM[k] = Math.round(performance.now() - T0); };
+// 2D/3D: 기본은 평평한 2D(북쪽이 위). 입체(3D)는 버튼으로 켠 사람만. (어르신이 지도가 기울거나 돌아가 헷갈리지 않게)
+let is2D = true; try { is2D = localStorage.getItem("view2d") !== "0"; } catch (e) {}
+const PT = v => (is2D ? 0 : v);
 const map = new maplibregl.Map({
   container: "map",
   style: "https://tiles.openfreemap.org/styles/liberty", // 무료, API 키 불필요
   center: JEONGEUP_CENTER,
   zoom: 15.2,
-  pitch: 60,
-  bearing: -20,
+  pitch: is2D ? 0 : 60,
+  bearing: is2D ? 0 : -20,
   maxPitch: 80,
   attributionControl: { compact: true },   // 출처 표시는 유지하되 ⓘ 아이콘으로 줄임
   minZoom: 9.5,
@@ -43,13 +46,12 @@ function vecSrc() {                // 스타일의 벡터 타일 소스 이름 (
   VEC_SRC_CACHE = s.openmaptiles ? "openmaptiles" : (Object.keys(s).find(k => s[k].type === "vector") || "openmaptiles");
   return VEC_SRC_CACHE;
 }
-map.addControl(new maplibregl.NavigationControl({ visualizePitch: true }), "top-right");
+map.addControl(new maplibregl.NavigationControl({ showCompass: false }), "top-right");     // +/− 확대 버튼만 (나침반 없음)
+map.dragRotate.disable(); map.touchZoomRotate.disableRotation(); map.keyboard.disableRotation(); map.touchPitch.disable();   // 지도가 돌아가거나 기울지 않게 고정
 // 2D/3D 전환: 평소엔 평평하게(2D), 누르면 기울여 입체(3D)
-let is2D = false; try { is2D = localStorage.getItem("view2d") === "1"; } catch (e) {}
-const PT = v => (is2D ? 0 : v);
 map.addControl({ onAdd() { const c = document.createElement("div"); c.className = "maplibregl-ctrl maplibregl-ctrl-group"; const b = document.createElement("button"); b.type = "button"; b.id = "v3d-btn"; c.appendChild(b);
-  const lab = () => { b.innerHTML = `<span>${is2D ? "🗺" : "🏙"}</span><small>${is2D ? "2D" : "3D"}</small>`; b.title = is2D ? "3D로 보기" : "2D로 보기"; };
-  b.onclick = () => { is2D = !is2D; try { localStorage.setItem("view2d", is2D ? "1" : "0"); } catch (e) {} lab(); map.easeTo({ pitch: is2D ? 0 : 60, bearing: is2D ? 0 : map.getBearing(), duration: 700, essential: true }); };
+  const lab = () => { b.innerHTML = `<span>${is2D ? "🏙" : "🗺"}</span><small>${is2D ? "입체로" : "평면으로"}</small>`; b.title = is2D ? "입체(3D)로 보기" : "평면(2D)으로 보기"; };
+  b.onclick = () => { is2D = !is2D; try { localStorage.setItem("view2d", is2D ? "1" : "0"); } catch (e) {} lab(); map.easeTo({ pitch: is2D ? 0 : 60, bearing: 0, duration: 700, essential: true }); };
   lab(); if (is2D) map.once("load", () => map.jumpTo({ pitch: 0, bearing: 0 })); return c; }, onRemove() {} }, "top-right");
 map.addControl(new maplibregl.GeolocateControl({ trackUserLocation: true }), "top-right");
 
@@ -2096,7 +2098,7 @@ const SFX_GAIN = { open: 0.7, close: 0.7, on: 0.8, off: 0.8, done: 0.9, win: 1, 
 const sfxBuf = {}; let sfxLoading = false;
 function sfxLoad() {
   if (sfxLoading || !AC) return; sfxLoading = true;
-  for (const k in SFX_FILES) fetch("sounds/" + SFX_FILES[k] + ".mp3?v=207").then(r => r.arrayBuffer()).then(b => new Promise((ok, no) => AC.decodeAudioData(b, ok, no))).then(buf => { sfxBuf[k] = buf; }).catch(() => {});
+  for (const k in SFX_FILES) fetch("sounds/" + SFX_FILES[k] + ".mp3?v=208").then(r => r.arrayBuffer()).then(b => new Promise((ok, no) => AC.decodeAudioData(b, ok, no))).then(buf => { sfxBuf[k] = buf; }).catch(() => {});
 }
 function sfx(kind) {
   if (!sndOn || !AC) return;
