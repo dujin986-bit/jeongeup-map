@@ -1144,3 +1144,13 @@ body.insta #fab{right:auto;left:12px}
 #fm-big button span{font-size:22px;line-height:1}
 #fm-big button[data-b="food"]{background:#E09F3E;color:#1E1B18}
 #fm-big button[data-b="news"]{background:#3B6FB6}
+/* v216 서버 안내 + 글씨 크게 */
+#srv-banner{position:fixed;left:8px;right:8px;top:8px;z-index:9999;background:#FFF4DC;color:#7A5A00;border:2px solid #E09F3E;border-radius:14px;padding:12px 14px;font-size:16px;font-weight:800;text-align:center;box-shadow:0 4px 12px rgba(0,0,0,.2)}
+body.bigtext .chip{font-size:18px;min-height:48px}
+body.bigtext #fm-big button{font-size:20px;min-height:64px}
+body.bigtext .fm-ic b{font-size:17px}
+body.bigtext #fm-news,body.bigtext #fm-news-t,body.bigtext #food-list{font-size:17px}
+body.bigtext .maplibregl-popup-content{font-size:17px !important}
+body.bigtext .maplibregl-popup-content .shop-row,body.bigtext .maplibregl-popup-content .shop-row strong{font-size:19px}
+body.bigtext .nm,body.bigtext .talk-msg,body.bigtext .cf-m{font-size:17px}
+body.bigtext .rp-tip{font-size:19px}

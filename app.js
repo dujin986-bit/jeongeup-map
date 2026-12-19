@@ -832,7 +832,8 @@ async function fetchReports() {
   try {
     const res = await fetch(SUPABASE_URL + "/rest/v1/reports?select=*&order=created_at.desc&limit=200",
       { headers: { apikey: SUPABASE_KEY, Authorization: "Bearer " + SUPABASE_KEY } });
-    if (!res.ok) return false;
+    if (!res.ok) { srvFail(true); return false; }
+    srvFail(false);
     const rows = await res.json();
     pastReports = rows.filter(r => CATEGORIES[r.category] && reportExpMs(r.created_at, r.category, r.expires_at) <= Date.now() && Date.now() - new Date(r.created_at).getTime() < 7 * 864e5).map(r => ({
       id: r.id, title: r.title, desc: r.description || "", cat: r.category, coord: [r.lon, r.lat], ts: r.created_at, exp: r.expires_at || null }));
@@ -848,7 +849,14 @@ async function fetchReports() {
     render(); openShared(); if (typeof renderSheetNews === "function") renderSheetNews();
     if (LIVE && !firstLoad && fresh.length) showReport(fresh[0]);
     return true;
-  } catch (e) { return false; }
+  } catch (e) { srvFail(true); return false; }
+}
+let srvBad = 0;
+function srvFail(bad) {   // 서버가 두 번 연속 안 되면 쉬운 말로 알려줌
+  srvBad = bad ? srvBad + 1 : 0;
+  let b = document.getElementById("srv-banner");
+  if (srvBad >= 2) { if (!b) { b = document.createElement("div"); b.id = "srv-banner"; b.textContent = "⚠ 지금 서버가 잠깐 불안정해요. 조금 뒤에 다시 열어 보세요 🙏"; document.body.appendChild(b); } }
+  else if (b) b.remove();
 }
 fetchReports();
 setInterval(fetchReports, 30000);   // 실시간 알림이 안 올 때를 위한 보조 갱신
@@ -2098,7 +2106,7 @@ const SFX_GAIN = { open: 0.7, close: 0.7, on: 0.8, off: 0.8, done: 0.9, win: 1, 
 const sfxBuf = {}; let sfxLoading = false;
 function sfxLoad() {
   if (sfxLoading || !AC) return; sfxLoading = true;
-  for (const k in SFX_FILES) fetch("sounds/" + SFX_FILES[k] + ".mp3?v=215").then(r => r.arrayBuffer()).then(b => new Promise((ok, no) => AC.decodeAudioData(b, ok, no))).then(buf => { sfxBuf[k] = buf; }).catch(() => {});
+  for (const k in SFX_FILES) fetch("sounds/" + SFX_FILES[k] + ".mp3?v=216").then(r => r.arrayBuffer()).then(b => new Promise((ok, no) => AC.decodeAudioData(b, ok, no))).then(buf => { sfxBuf[k] = buf; }).catch(() => {});
 }
 function sfx(kind) {
   if (!sndOn || !AC) return;
@@ -3026,3 +3034,12 @@ async function openRoulette() {
   };
 }
 document.getElementById("food-roulette").onclick = openRoulette;
+
+// ---- 🔠 글씨 크게 (어르신용, 기억해 둠) ----
+(function () {
+  const b = document.getElementById("big-btn"); if (!b) return;
+  const get = () => { try { return localStorage.getItem("bigtext") === "1"; } catch (e) { return false; } };
+  const apply = () => { document.body.classList.toggle("bigtext", get()); b.textContent = get() ? "🔠 글씨 보통" : "🔠 글씨 크게"; };
+  b.onclick = () => { try { localStorage.setItem("bigtext", get() ? "0" : "1"); } catch (e) {} apply(); };
+  apply();
+})();
