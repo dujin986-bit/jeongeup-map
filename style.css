@@ -1111,3 +1111,14 @@ body.insta #fab{right:auto;left:12px}
 /* v208 어르신 먼저 ① 지도 버튼 크게 (돌리기·기울이기는 끔, 기본 평면) */
 .maplibregl-ctrl-group button { width: 44px; height: 44px; }
 #v3d-btn { width: 44px; min-height: 44px; } #v3d-btn span { font-size: 20px; } #v3d-btn small { font-size: 11px; }
+
+/* v209 어르신 먼저 ② 글씨·버튼 키우기 (12~13px → 14~16px, 누르는 곳은 40px 이상) */
+.chip { font-size: 15px; min-height: 40px; }
+#viewers, #wx-badge { font-size: 14px; }
+#ver { font-size: 12px; }
+#v3d-btn small, #snd-btn small, #help-ctl small { font-size: 12px; }
+#cf .cf-tg { font-size: 15px; } #cf .cf-sz { font-size: 16px; } #cf .cf-m { font-size: 14px; }
+#fs-head #fs-hint { font-size: 14px; }
+#fm-wx, #food-clock { font-size: 14px; } #fm-news-t { font-size: 15px; }
+.fm-ic b { font-size: 15px; } .fm-ic span { width: 56px; height: 56px; }
+.rp-tip { font-size: 17px; } body.rp-seen .rp-tip { font-size: 15px; }
