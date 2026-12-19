@@ -1138,3 +1138,9 @@ body.insta #fab{right:auto;left:12px}
 .maplibregl-popup-content .vd-empty{font-size:13px}
 .maplibregl-popup-close-button{width:44px;height:44px;font-size:28px;line-height:44px;color:#6B6259}
 .op-tel{display:inline-flex;align-items:center;min-height:44px;font-size:17px;font-weight:800}
+/* v215 큰 버튼 3개 */
+#fm-big{display:flex;gap:8px;margin:2px 0 10px}
+#fm-big button{flex:1;min-height:56px;border:0;border-radius:16px;font-size:17px;font-weight:800;color:#fff;background:var(--brand,#C83E2B);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-family:inherit;box-shadow:0 2px 6px rgba(0,0,0,.15)}
+#fm-big button span{font-size:22px;line-height:1}
+#fm-big button[data-b="food"]{background:#E09F3E;color:#1E1B18}
+#fm-big button[data-b="news"]{background:#3B6FB6}

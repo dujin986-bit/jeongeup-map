@@ -2098,7 +2098,7 @@ const SFX_GAIN = { open: 0.7, close: 0.7, on: 0.8, off: 0.8, done: 0.9, win: 1, 
 const sfxBuf = {}; let sfxLoading = false;
 function sfxLoad() {
   if (sfxLoading || !AC) return; sfxLoading = true;
-  for (const k in SFX_FILES) fetch("sounds/" + SFX_FILES[k] + ".mp3?v=214").then(r => r.arrayBuffer()).then(b => new Promise((ok, no) => AC.decodeAudioData(b, ok, no))).then(buf => { sfxBuf[k] = buf; }).catch(() => {});
+  for (const k in SFX_FILES) fetch("sounds/" + SFX_FILES[k] + ".mp3?v=215").then(r => r.arrayBuffer()).then(b => new Promise((ok, no) => AC.decodeAudioData(b, ok, no))).then(buf => { sfxBuf[k] = buf; }).catch(() => {});
 }
 function sfx(kind) {
   if (!sndOn || !AC) return;
@@ -2804,16 +2804,16 @@ const foodSheet = (function () {
   const icons = Object.entries(CATEGORIES).map(([k, c]) => `<button class="fm-ic" data-k="${k}"><span>${c.icon}</span><b>${c.label}</b></button>`).join("") +
     `<button class="fm-ic" data-k="food"><span>🍚</span><b>맛집</b></button><button class="fm-ic" data-k="comm"><span>💬</span><b>실시간 채팅</b></button><button class="fm-ic" data-k="more"><span>⋯</span><b>더보기</b></button>`;
   el.innerHTML = `<div id="fs-head"><i class="fs-grab"></i><div id="fs-sum">🍚 오늘의 맛집 · 불러오는 중…</div><span id="fs-hint">${hintTxt(0)}</span></div>` +
-    `<div id="fs-body"><div id="fs-mid"><div class="fm-hd"><b>지금 정읍</b><span id="fm-wx"></span></div><div id="fm-icons">${icons}</div><div id="fm-news-t">지금 정읍 소식</div><div id="fm-news"></div></div>` +
+    `<div id="fs-body"><div id="fs-mid"><div id="fm-big"><button type="button" data-b="rp"><span>📍</span>제보하기</button><button type="button" data-b="food"><span>🍚</span>맛집 추천</button><button type="button" data-b="news"><span>📋</span>지금 소식</button></div><div class="fm-hd"><b>지금 정읍</b><span id="fm-wx"></span></div><div id="fm-icons">${icons}</div><div id="fm-news-t">지금 정읍 소식</div><div id="fm-news"></div></div>` +
     `<div id="food-sec"><div class="food-hd"><b>🍚 오늘의 맛집 TOP 3</b><span id="food-total"></span></div><div id="food-clock"></div><div id="food-list">불러오는 중…</div>` +
     `<button id="food-vote" class="chip">🍚 오늘 맛있게 먹은 곳 추천하기</button><button id="food-roulette" class="chip">🎰 오늘 뭐 먹지? 룰렛 돌리기</button><div id="food-yday"></div></div></div>`;
   document.body.appendChild(el);
   const head = el.querySelector("#fs-head"), mid = el.querySelector("#fs-mid"), bodyEl = el.querySelector("#fs-body");
   const verEl = document.getElementById("ver"); if (verEl) head.appendChild(verEl);   // 버전 글씨가 시트에 가려지지 않게 손잡이 줄 왼쪽으로
   let lvl = 0, dragging = false, y0 = 0, off0 = 0, curOff = 0, moved = 0, t0 = 0, ignoreClick = false;   // lvl: 0 접힘 · 1 반쯤 · 2 끝까지
-  const peek = () => { const ic = el.querySelector(".fm-ic"); return head.offsetHeight + (ic ? ic.offsetHeight + 16 + mid.querySelector(".fm-hd").offsetHeight : 0); };   // 접혀도 첫 아이콘 줄까지 걸쳐 보이게
+  const peek = () => { const ic = el.querySelector(".fm-ic"); const bg = mid.querySelector("#fm-big"); return head.offsetHeight + (bg ? bg.offsetHeight + 10 : 0) + (ic ? ic.offsetHeight + 16 + mid.querySelector(".fm-hd").offsetHeight : 0); };   // 접혀도 첫 아이콘 줄까지 걸쳐 보이게
   const closedOff = () => Math.max(0, el.offsetHeight - peek());
-  const halfOff = () => { const hd = mid.querySelector(".fm-hd"), ic = mid.querySelector("#fm-icons"); const vis = head.offsetHeight + (hd ? hd.offsetHeight : 0) + (ic ? ic.offsetHeight : 0) + 80; return Math.max(0, Math.min(closedOff(), el.offsetHeight - vis)); };   // 중간 높이 = 아이콘 줄까지만
+  const halfOff = () => { const hd = mid.querySelector(".fm-hd"), ic = mid.querySelector("#fm-icons"); const bg = mid.querySelector("#fm-big"); const vis = head.offsetHeight + (bg ? bg.offsetHeight + 10 : 0) + (hd ? hd.offsetHeight : 0) + (ic ? ic.offsetHeight : 0) + 80; return Math.max(0, Math.min(closedOff(), el.offsetHeight - vis)); };   // 중간 높이 = 아이콘 줄까지만
   const fitMax = () => {                              // 시트가 위쪽 영역(검색·도구·공지 띠)을 덮지 않게 최대 높이를 맞춘다
     const t = document.getElementById("top"), tk = document.getElementById("ticker");
     let end = t ? t.getBoundingClientRect().bottom : 0;
@@ -2857,6 +2857,12 @@ const foodSheet = (function () {
   }
   bindDrag(head); bindDrag(mid.querySelector(".fm-hd"));
   head.addEventListener("click", () => { if (ignoreClick) return; setLevel(lvl === 0 ? 1 : lvl === 1 ? 0 : 1, true); });
+  mid.querySelectorAll("#fm-big button").forEach(b => b.onclick = () => {
+    const k = b.dataset.b;
+    if (k === "food") setLevel(2, true, true);
+    else if (k === "news") { setLevel(0, true); document.getElementById("feed-btn").click(); }
+    else { setLevel(0, true); openPanel(map.getCenter(), true); }
+  });
   mid.querySelectorAll(".fm-ic").forEach(b => b.onclick = () => {
     const k = b.dataset.k;
     if (k === "food") setLevel(2, true, true);
