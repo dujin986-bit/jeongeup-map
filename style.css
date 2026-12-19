@@ -1126,3 +1126,5 @@ body.insta #fab{right:auto;left:12px}
 /* v211 */
 #cf .cf-tg{white-space:nowrap;min-width:64px}
 .mq-c{white-space:nowrap}
+#tools-grab-t{font-size:15px;font-weight:700}
+#feed-btn{min-height:44px;padding-left:12px;padding-right:12px;white-space:nowrap}
