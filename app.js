@@ -2106,7 +2106,7 @@ const SFX_GAIN = { open: 0.7, close: 0.7, on: 0.8, off: 0.8, done: 0.9, win: 1, 
 const sfxBuf = {}; let sfxLoading = false;
 function sfxLoad() {
   if (sfxLoading || !AC) return; sfxLoading = true;
-  for (const k in SFX_FILES) fetch("sounds/" + SFX_FILES[k] + ".mp3?v=219").then(r => r.arrayBuffer()).then(b => new Promise((ok, no) => AC.decodeAudioData(b, ok, no))).then(buf => { sfxBuf[k] = buf; }).catch(() => {});
+  for (const k in SFX_FILES) fetch("sounds/" + SFX_FILES[k] + ".mp3?v=220").then(r => r.arrayBuffer()).then(b => new Promise((ok, no) => AC.decodeAudioData(b, ok, no))).then(buf => { sfxBuf[k] = buf; }).catch(() => {});
 }
 function sfx(kind) {
   if (!sndOn || !AC) return;
@@ -3053,3 +3053,13 @@ document.getElementById("food-roulette").onclick = openRoulette;
 })();
 
 (function () { const c = document.getElementById("v3d-chip"); if (!c) return; const sync = () => { const b = document.getElementById("v3d-btn"); if (b) c.textContent = is2D ? "🏙 입체로 보기" : "🗺 평면으로 보기"; }; c.onclick = () => { const b = document.getElementById("v3d-btn"); if (b) b.click(); setTimeout(sync, 50); }; setTimeout(sync, 800); })();
+
+// 📤 친구에게 알리기 (카톡 등으로 앱 주소 보내기)
+(function () {
+  const b = document.getElementById("invite-btn"); if (!b) return;
+  b.onclick = async () => {
+    const url = location.origin + location.pathname, text = "정읍 사람들이 실시간으로 알려주는 지금 정읍 · 교통·행사·맛집·웨이팅";
+    try { if (navigator.share) { await navigator.share({ title: "정읍 지금", text, url }); return; } } catch (e) { if (e && e.name === "AbortError") return; }
+    try { await navigator.clipboard.writeText(text + "\n" + url); shareToast("주소를 복사했어요! 카톡에 붙여넣기 하세요"); } catch (e) { prompt("이 주소를 복사해서 보내세요", url); }
+  };
+})();
