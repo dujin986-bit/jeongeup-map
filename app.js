@@ -2106,7 +2106,7 @@ const SFX_GAIN = { open: 0.7, close: 0.7, on: 0.8, off: 0.8, done: 0.9, win: 1, 
 const sfxBuf = {}; let sfxLoading = false;
 function sfxLoad() {
   if (sfxLoading || !AC) return; sfxLoading = true;
-  for (const k in SFX_FILES) fetch("sounds/" + SFX_FILES[k] + ".mp3?v=216").then(r => r.arrayBuffer()).then(b => new Promise((ok, no) => AC.decodeAudioData(b, ok, no))).then(buf => { sfxBuf[k] = buf; }).catch(() => {});
+  for (const k in SFX_FILES) fetch("sounds/" + SFX_FILES[k] + ".mp3?v=217").then(r => r.arrayBuffer()).then(b => new Promise((ok, no) => AC.decodeAudioData(b, ok, no))).then(buf => { sfxBuf[k] = buf; }).catch(() => {});
 }
 function sfx(kind) {
   if (!sndOn || !AC) return;
@@ -2339,6 +2339,7 @@ function openHelp(id) {
 (function () {
   const tut = document.getElementById("tut"), hole = document.getElementById("tut-hole"), tip = document.getElementById("tut-tip");
   const txt = document.getElementById("tut-txt"), nEl = document.getElementById("tut-n");
+  if (!LIVE && typeof map !== "undefined") map.addControl({ onAdd() { const c = document.createElement("div"); c.className = "maplibregl-ctrl maplibregl-ctrl-group"; c.innerHTML = '<button type="button" id="big-ctl" title="글씨 크게" aria-label="글씨 크게"><span>🔠</span><small>글씨</small></button>'; c.firstChild.onclick = () => document.getElementById("big-btn").click(); return c; }, onRemove() {} }, "top-right");
   if (!LIVE && typeof map !== "undefined") map.addControl({ onAdd() { const c = document.createElement("div"); c.className = "maplibregl-ctrl maplibregl-ctrl-group"; c.innerHTML = '<button type="button" id="help-ctl" title="도움말" aria-label="도움말"><span>🙋</span><small>도움말</small></button>'; c.firstChild.onclick = () => openHelp(); return c; }, onRemove() {} }, "top-right");
   const hand = document.createElement("div"); hand.id = "tut-hand"; hand.textContent = "👆"; hand.hidden = true; tut.appendChild(hand);
   const center = () => ({ x: innerWidth / 2 - 60, y: innerHeight * 0.5 - 60, w: 120, h: 120 });

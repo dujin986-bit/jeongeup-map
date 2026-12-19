@@ -1154,3 +1154,4 @@ body.bigtext .maplibregl-popup-content{font-size:17px !important}
 body.bigtext .maplibregl-popup-content .shop-row,body.bigtext .maplibregl-popup-content .shop-row strong{font-size:19px}
 body.bigtext .nm,body.bigtext .talk-msg,body.bigtext .cf-m{font-size:17px}
 body.bigtext .rp-tip{font-size:19px}
+#big-ctl{width:44px;min-height:44px}#big-ctl span{font-size:20px}#big-ctl small{font-size:12px;display:block}
