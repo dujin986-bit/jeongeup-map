@@ -1129,3 +1129,12 @@ body.insta #fab{right:auto;left:12px}
 #tools-grab-t{font-size:15px;font-weight:700}
 #feed-btn{min-height:44px;padding-left:12px;padding-right:12px;white-space:nowrap}
 #cf .cf-tg{min-width:0;padding-left:10px;padding-right:10px;flex:0 0 auto}#cf .cf-bar{gap:6px}
+/* v214 어르신: 팝업 버튼·닫기·글씨 키움 */
+.maplibregl-popup-content .nav-links a{min-height:44px;padding:0 16px;font-size:16px;font-weight:800;border-radius:22px}
+.maplibregl-popup-content .si-b a{min-height:44px;display:inline-flex;align-items:center;padding:0 16px;font-size:16px}
+.maplibregl-popup-content .shop-row{font-size:15px}
+.maplibregl-popup-content .shop-row strong{font-size:18px}
+.maplibregl-popup-content .vd-open{font-size:15px;min-height:44px}
+.maplibregl-popup-content .vd-empty{font-size:13px}
+.maplibregl-popup-close-button{width:44px;height:44px;font-size:28px;line-height:44px;color:#6B6259}
+.op-tel{display:inline-flex;align-items:center;min-height:44px;font-size:17px;font-weight:800}
