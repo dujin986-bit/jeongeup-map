@@ -1122,3 +1122,7 @@ body.insta #fab{right:auto;left:12px}
 #fm-wx, #food-clock { font-size: 14px; } #fm-news-t { font-size: 15px; }
 .fm-ic b { font-size: 15px; } .fm-ic span { width: 56px; height: 56px; }
 .rp-tip { font-size: 17px; } body.rp-seen .rp-tip { font-size: 15px; }
+
+/* v211 */
+#cf .cf-tg{white-space:nowrap;min-width:64px}
+.mq-c{white-space:nowrap}
