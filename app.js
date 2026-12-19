@@ -2106,7 +2106,7 @@ const SFX_GAIN = { open: 0.7, close: 0.7, on: 0.8, off: 0.8, done: 0.9, win: 1, 
 const sfxBuf = {}; let sfxLoading = false;
 function sfxLoad() {
   if (sfxLoading || !AC) return; sfxLoading = true;
-  for (const k in SFX_FILES) fetch("sounds/" + SFX_FILES[k] + ".mp3?v=218").then(r => r.arrayBuffer()).then(b => new Promise((ok, no) => AC.decodeAudioData(b, ok, no))).then(buf => { sfxBuf[k] = buf; }).catch(() => {});
+  for (const k in SFX_FILES) fetch("sounds/" + SFX_FILES[k] + ".mp3?v=219").then(r => r.arrayBuffer()).then(b => new Promise((ok, no) => AC.decodeAudioData(b, ok, no))).then(buf => { sfxBuf[k] = buf; }).catch(() => {});
 }
 function sfx(kind) {
   if (!sndOn || !AC) return;
@@ -3051,3 +3051,5 @@ document.getElementById("food-roulette").onclick = openRoulette;
   fit(); setTimeout(fit, 500); setTimeout(fit, 1500); addEventListener("resize", fit);
   try { new ResizeObserver(fit).observe(top); } catch (e) {}
 })();
+
+(function () { const c = document.getElementById("v3d-chip"); if (!c) return; const sync = () => { const b = document.getElementById("v3d-btn"); if (b) c.textContent = is2D ? "🏙 입체로 보기" : "🗺 평면으로 보기"; }; c.onclick = () => { const b = document.getElementById("v3d-btn"); if (b) b.click(); setTimeout(sync, 50); }; setTimeout(sync, 800); })();
